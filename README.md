@@ -22,10 +22,11 @@ sgx-rfp2/
 ## Technologies
 
 - **Turborepo**: ^2.3.0
-- **Next.js**: 14.1.0
+- **Next.js**: ^14.2.35
 - **React**: 18.2.0
 - **TypeScript**: 5.3.3
-- **TailwindCSS**: 4.1.18
+- **TailwindCSS**: 4.2.2 (v4 CSS-first, no JS config required)
+- **@tailwindcss/postcss**: ^4.2.2
 - **PostCSS**: 8.5.6
 
 ## Getting Started

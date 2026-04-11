@@ -51,72 +51,41 @@ sgx-rfp2/
 
 ## Key Changes
 
-### 1. Created `tailwind.config.ts` for Each App
-Replaced JavaScript config with TypeScript for type safety. Includes:
-- Content paths for app directory: `src/pages/**`, `src/components/**`, `src/app/**`
-- All SGX custom color definitions
-- Proper Tailwind 4.1.18 configuration
+### 1. Theme Defined via `@theme {}` in CSS (Tailwind v4 CSS-first)
+Tailwind v4 uses a **CSS-first configuration** approach. No `tailwind.config.ts/js` file is needed for custom colors. Instead, design tokens are defined directly in CSS using the `@theme {}` block.
 
-**Example:**
-```typescript
-import type { Config } from 'tailwindcss';
+Content scanning is **automatic** in v4 — no `content` array required.
 
-const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}'
-  ],
-  theme: {
-    extend: {
-      colors: {
-        'sgx-white': '#ffffff',
-        'sgx-blue-500': '#0b2368',
-        'sgx-green-500': '#a4dd36',
-        'sgx-yellow-500': '#ffcc00',
-        'sgx-lightBlue-500': '#0094b3',
-        'sgx-red-500': '#bf0052',
-        'sgx-purple-500': '#7f1e75',
-        'sgx-darkGrey-500': '#5f6062',
-        'sgx-lightGrey-500': '#9c9e9f',
-        'sgx-bg-blue': '#e4efff',
-        'sgx-bg-green': '#f6f9de',
-        'sgx-bg-grey': '#f2f2f2',
-        'sgx-bg-lightBlue': '#d8e2f9'
-      }
-    }
-  },
-  plugins: []
-};
-```
-
-### 2. Created Global CSS Files (`src/app/globals.css`)
-Contains Tailwind directives and CSS custom properties:
-
+**`src/app/theme.css`:**
 ```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    --sgx-white: #ffffff;
-    --sgx-blue-500: #0b2368;
-    --sgx-green-500: #a4dd36;
-    --sgx-yellow-500: #ffcc00;
-    --sgx-lightBlue-500: #0094b3;
-    --sgx-red-500: #bf0052;
-    --sgx-purple-500: #7f1e75;
-    --sgx-darkGrey-500: #5f6062;
-    --sgx-lightGrey-500: #9c9e9f;
-
-    --sgx-bg-blue: #e4efff;
-    --sgx-bg-green: #f6f9de;
-    --sgx-bg-grey: #f2f2f2;
-    --sgx-bg-lightBlue: #d8e2f9;
-  }
+@theme {
+  --color-sgx-white: #ffffff;
+  --color-sgx-blue-500: #0b2368;
+  --color-sgx-green-500: #a4dd36;
+  --color-sgx-yellow-500: #ffcc00;
+  --color-sgx-lightBlue-500: #0094b3;
+  --color-sgx-red-500: #bf0052;
+  --color-sgx-purple-500: #7f1e75;
+  --color-sgx-darkGrey-500: #5f6062;
+  --color-sgx-lightGrey-500: #9c9e9f;
+  --color-sgx-bg-blue: #e4efff;
+  --color-sgx-bg-green: #f6f9de;
+  --color-sgx-bg-grey: #f2f2f2;
+  --color-sgx-bg-lightBlue: #d8e2f9;
 }
 ```
+
+> **Important:** Variable names in `@theme {}` map 1:1 to utility class names. `--color-sgx-blue-500` → `text-sgx-blue-500`, `bg-sgx-blue-500`, etc. Casing must match exactly.
+
+### 2. Created Global CSS Files (`src/app/globals.css`)
+In Tailwind v4, use `@import "tailwindcss"` instead of the old `@tailwind` directives:
+
+```css
+@import "./theme.css";
+@import "tailwindcss";
+```
+
+The `@import "tailwindcss"` single import replaces the old v3 pattern of three separate `@tailwind base/components/utilities` directives.
 
 ### 3. Created Root Layout (`src/app/layout.tsx`)
 Properly imports global CSS:
@@ -193,16 +162,17 @@ export default function Home() {
 
 ## PostCSS Configuration
 
-Each app has `postcss.config.js`:
+Each app has `postcss.config.mjs` using the Tailwind v4 PostCSS plugin:
 
 ```javascript
-module.exports = {
+export default {
   plugins: {
-    tailwindcss: {},
-    autoprefixer: {}
+    '@tailwindcss/postcss': {}
   }
 };
 ```
+
+> **Note:** Tailwind v4 uses `@tailwindcss/postcss` (not `tailwindcss` directly). `autoprefixer` is no longer required — Tailwind v4 handles vendor prefixes natively.
 
 ## Custom Color Usage
 
@@ -244,19 +214,31 @@ Then visit:
 
 Each page displays a styled card using SGX custom colors to confirm Tailwind is properly configured.
 
+## Versions
+
+| Package | Version |
+|---|---|
+| `tailwindcss` | 4.2.2 |
+| `@tailwindcss/postcss` | ^4.2.2 |
+| `postcss` | 8.5.6 |
+| `next` | ^14.2.35 |
+| `react` | 18.2.0 |
+| `typescript` | 5.3.3 |
+
 ## Files Created/Modified
 
-### Created Files (20 total):
-- 4x `tailwind.config.ts`
-- 4x `src/app/globals.css`
+### Created Files (16 total):
+- 4x `src/app/globals.css` (uses `@import "tailwindcss"` — v4 syntax)
+- 4x `src/app/theme.css` (uses `@theme {}` for SGX color tokens)
 - 4x `src/app/layout.tsx`
 - 4x `src/app/page.tsx`
-- 4x Updated `tsconfig.json`
 
-### Existing Files (unchanged):
-- `postcss.config.js` files (already configured)
-- `next.config.js` files (already work with Tailwind)
-- `package.json` files (Tailwind deps already listed)
+### Config Files (per app):
+- `postcss.config.mjs` — uses `@tailwindcss/postcss`
+- `next.config.js`
+- `tsconfig.json`
+
+> **Note:** No `tailwind.config.ts/js` needed in v4 — `@theme {}` in CSS replaces JS-based theme configuration.
 
 ## Verification Steps
 
