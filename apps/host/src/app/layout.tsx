@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { AuthProvider } from '@/lib/auth-context';
+import ProtectedLayout from './protected-layout';
 
 export const metadata: Metadata = {
-  title: 'SGX RFP2 - Host',
-  description: 'Host application for SGX RFP2'
+  title: 'SGX RFP2 - Dashboard',
+  description: 'SGX RFP2 Multi-Zone Application'
 };
 
 export default function RootLayout({
@@ -13,7 +15,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AuthProvider>
+          <ProtectedLayout>
+            {children}
+          </ProtectedLayout>
+        </AuthProvider>
+      </body>
     </html>
   );
 }

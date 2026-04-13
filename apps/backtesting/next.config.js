@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   port: 5001,
+  basePath: '/backtesting',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/backtesting' : undefined,
   reactStrictMode: true,
   swcMinify: true
 };
 
-module.exports = nextConfig;

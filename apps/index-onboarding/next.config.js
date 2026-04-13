@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   port: 5003,
+  basePath: '/index-onboarding',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/index-onboarding' : undefined,
   reactStrictMode: true,
   swcMinify: true
 };
-
-module.exports = nextConfig;

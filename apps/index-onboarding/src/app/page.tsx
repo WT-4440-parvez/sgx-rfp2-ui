@@ -1,31 +1,23 @@
-export default function Home() {
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
+export default function IndexOnboardingPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // Redirect to list page (use relative path to avoid basePath duplication)
+    router.push('list');
+  }, [router]);
+
   return (
-    <main className="min-h-screen bg-sgx-bg-grey">
-      <div className="container mx-auto px-4 py-12">
-        <div className="rounded-lg bg-sgx-white p-8 shadow-lg">
-          <h1 className="mb-4 text-4xl font-bold text-sgx-lightBlue-500">
-            SGX RFP2 - Index Onboarding Application
-          </h1>
-          <p className="mb-6 text-lg text-sgx-darkGrey-500">
-            Seamlessly onboard new indices and manage index definitions.
-          </p>
-          
-          <div className="rounded-lg bg-sgx-bg-lightBlue p-6">
-            <h2 className="mb-4 text-2xl font-semibold text-sgx-lightBlue-500">Onboarding Features</h2>
-            <ul className="space-y-2 text-sgx-darkGrey-500">
-              <li className="flex items-center">
-                <span className="mr-3 text-sgx-purple-500">✓</span>Index registration
-              </li>
-              <li className="flex items-center">
-                <span className="mr-3 text-sgx-purple-500">✓</span>Configuration management
-              </li>
-              <li className="flex items-center">
-                <span className="mr-3 text-sgx-purple-500">✓</span>Validation tools
-              </li>
-            </ul>
-          </div>
-        </div>
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-sgx-lightBlue-500 border-t-sgx-green-500 mx-auto"></div>
+        <p className="text-sgx-darkGrey-500 mt-4">Loading Index Onboarding Module...</p>
       </div>
-    </main>
+    </div>
   );
 }
+

@@ -1,33 +1,60 @@
-export default function Home() {
-  return (
-    <main className="min-h-screen bg-sgx-bg-grey">
-      <div className="container mx-auto px-4 py-12">
-        <div className="rounded-lg bg-sgx-white p-8 shadow-lg">
-          <h1 className="mb-4 text-4xl font-bold text-sgx-blue-500">
-            SGX RFP2 - Host Application
-          </h1>
-          <p className="mb-6 text-lg text-sgx-darkGrey-500">
-            Welcome to the host application. This is the main entry point for SGX RFP2.
-          </p>
-          
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-lg bg-sgx-bg-blue p-6">
-              <h2 className="mb-2 text-xl font-semibold text-sgx-blue-500">Backtesting</h2>
-              <p className="text-sgx-darkGrey-500">Access the backtesting module</p>
-            </div>
-            
-            <div className="rounded-lg bg-sgx-bg-green p-6">
-              <h2 className="mb-2 text-xl font-semibold text-sgx-green-500">Rebalancing</h2>
-              <p className="text-sgx-darkGrey-500">Access the rebalancing module</p>
-            </div>
-            
-            <div className="rounded-lg bg-sgx-bg-lightBlue p-6">
-              <h2 className="mb-2 text-xl font-semibold text-sgx-lightBlue-500">Index Onboarding</h2>
-              <p className="text-sgx-darkGrey-500">Access the index onboarding module</p>
-            </div>
+'use client';
+
+import { useAuth } from '@/lib/auth-context';
+
+export default function Dashboard() {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="inline-block">
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-sgx-blue-500 border-t-sgx-lightBlue-500"></div>
           </div>
+          <p className="text-sgx-darkGrey-500 mt-4">Loading...</p>
         </div>
       </div>
-    </main>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="text-center py-12">
+        <h1 className="text-3xl font-bold text-sgx-blue-500 mb-4">
+          Please sign in to continue
+        </h1>
+        <p className="text-sgx-darkGrey-500">You need to log in to access this application.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold text-sgx-blue-500 mb-2">
+          Welcome, {user.name}!
+        </h1>
+        <p className="text-sgx-darkGrey-500">
+          Select an application from the sidebar to get started.
+        </p>
+      </div>
+
+      {/* Welcome Card */}
+      <div className="bg-gradient-to-r from-sgx-blue-500 to-sgx-lightBlue-500 rounded-lg p-8 text-white">
+        <h2 className="text-2xl font-bold mb-2">Dashboard</h2>
+        <p className="text-sgx-white">
+          Welcome to the SGX RFP2 Multi-Zone Application Platform. Use the sidebar navigation to access different modules based on your role and permissions.
+        </p>
+        <div className="mt-4 flex gap-2">
+          <span className="inline-block bg-sgx-white text-sgx-blue-500 px-3 py-1 rounded-full text-sm font-semibold">
+            {user.role}
+          </span>
+          <span className="inline-block bg-sgx-white text-sgx-blue-500 px-3 py-1 rounded-full text-sm font-semibold">
+            {user.email}
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }
